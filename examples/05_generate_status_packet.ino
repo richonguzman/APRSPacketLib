@@ -12,7 +12,7 @@
 
     The status text follows ":>" in the packet.
 
-    Author  : Ricardo Guzman - CA2RXU
+    Author  : Ricardo Guzman - CE2RXU
     License : GPL-3.0
 */
 

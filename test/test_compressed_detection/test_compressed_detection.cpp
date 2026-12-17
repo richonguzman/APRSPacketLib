@@ -42,7 +42,7 @@ static const float kLatLonTolDeg = 0.01f;   // generous: this checks "right bran
 static String buildCompressedPacket(const FixedPoint& p, char symbolTable, char symbol, char tByte) {
     String payload = String(symbolTable) + p.base91_lat + p.base91_lon + String(symbol) +
                       String(p.base91_c) + String(p.base91_s) + String(tByte);
-    return "CA2RXU>APRS,WIDE1-1:!" + payload;
+    return "CE2RXU>APRS,WIDE1-1:!" + payload;
 }
 
 // ---------- T-bytes outside the old {G,Q,[,H,X,T} whitelist ----------
@@ -107,7 +107,7 @@ static void test_uncompressed_position_not_misdetected_as_compressed(void) {
     // Classic Degrees-and-Decimal-Minutes packet. Its first info byte is
     // a digit ('4'), so it must never enter the compressed branch,
     // regardless of what byte happens to land at the old offset+12 check.
-    String packet = "CA2RXU>APRS,WIDE1-1:!4903.50N/07201.75W>Test comment";
+    String packet = "CE2RXU>APRS,WIDE1-1:!4903.50N/07201.75W>Test comment";
     APRSPacket got = APRSPacketLib::processReceivedPacket(packet, 0, 0, 0);
 
     TEST_ASSERT_EQUAL_INT_MESSAGE(0, got.type, "uncompressed: type");

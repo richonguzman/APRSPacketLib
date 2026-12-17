@@ -14,7 +14,7 @@ static void test_compressed_payload_is_just_the_comment(void) {
     // "/" symbol table, CapeTown fixed point (_[9A / S.cy), 'N' 'G' course/speed
     // bytes, '!' compression-type byte (13th char -- deliberately not 'T'/'Q',
     // which the decoder treats specially), then a free-text comment.
-    String packet = "CA2RXU>APRS,WIDE1-1:!/_[9AS.cy>NG!Test comment here";
+    String packet = "CE2RXU>APRS,WIDE1-1:!/_[9AS.cy>NG!Test comment here";
     APRSPacket got = APRSPacketLib::processReceivedPacket(packet, 0, 0, 0);
 
     TEST_ASSERT_EQUAL_INT_MESSAGE(0, got.type, "type");
@@ -22,7 +22,7 @@ static void test_compressed_payload_is_just_the_comment(void) {
 }
 
 static void test_uncompressed_payload_is_just_the_comment(void) {
-    String packet = "CA2RXU>APRS,WIDE1-1:!4903.50N/07201.75W>Test comment here";
+    String packet = "CE2RXU>APRS,WIDE1-1:!4903.50N/07201.75W>Test comment here";
     APRSPacket got = APRSPacketLib::processReceivedPacket(packet, 0, 0, 0);
 
     TEST_ASSERT_EQUAL_INT_MESSAGE(0, got.type, "type");
@@ -30,7 +30,7 @@ static void test_uncompressed_payload_is_just_the_comment(void) {
 }
 
 static void test_compressed_payload_empty_comment_stays_empty(void) {
-    String packet = "CA2RXU>APRS,WIDE1-1:!/_[9AS.cy>NG!";   // no trailing text at all
+    String packet = "CE2RXU>APRS,WIDE1-1:!/_[9AS.cy>NG!";   // no trailing text at all
     APRSPacket got = APRSPacketLib::processReceivedPacket(packet, 0, 0, 0);
 
     TEST_ASSERT_TRUE_MESSAGE(got.payload == "", "no trailing text should mean an empty comment, not a crash");
@@ -39,7 +39,7 @@ static void test_compressed_payload_empty_comment_stays_empty(void) {
 static void test_lat_lon_still_correct_after_payload_trim(void) {
     // Sanity: trimming payload must not have disturbed the lat/lon math,
     // since extraction still reads from temp0, not from the (now shorter) payload.
-    String packet = "CA2RXU>APRS,WIDE1-1:!4903.50N/07201.75W>Test comment here";
+    String packet = "CE2RXU>APRS,WIDE1-1:!4903.50N/07201.75W>Test comment here";
     APRSPacket got = APRSPacketLib::processReceivedPacket(packet, 0, 0, 0);
     TEST_ASSERT_FLOAT_WITHIN_MESSAGE(0.01f, 49.0583f, got.latitude, "latitude unaffected by payload trim");
     TEST_ASSERT_FLOAT_WITHIN_MESSAGE(0.01f, -72.0292f, got.longitude, "longitude unaffected by payload trim");

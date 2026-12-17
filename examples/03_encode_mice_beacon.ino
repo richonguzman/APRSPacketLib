@@ -21,7 +21,7 @@
     Use validateMicE() to check a type string is valid
     before encoding.
 
-    Author  : Ricardo Guzman - CA2RXU
+    Author  : Ricardo Guzman - CE2RXU
     License : GPL-3.0
 */
 

@@ -13,7 +13,7 @@
     The addressee field is padded to 9 characters
     automatically by the library.
 
-    Author  : Ricardo Guzman - CA2RXU
+    Author  : Ricardo Guzman - CE2RXU
     License : GPL-3.0
 */
 

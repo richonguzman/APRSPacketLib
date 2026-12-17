@@ -33,7 +33,7 @@ static void test_trailing_spaces_in_id_are_trimmed(void) {
 }
 
 static void test_addressee_and_message_input(void) {
-    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::generateAckMessage("CA2RXU-10:hola{12") == "ack12", "input with 'ADDRESSEE:' prefix (as iGate/digis pass it) must work");
+    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::generateAckMessage("CE2RXU-10:hola{12") == "ack12", "input with 'ADDRESSEE:' prefix (as iGate/digis pass it) must work");
 }
 
 static void test_last_curly_brace_is_used(void) {
@@ -41,17 +41,17 @@ static void test_last_curly_brace_is_used(void) {
 }
 
 static void test_ack_packet_with_rfonly_path(void) {
-    String got = APRSPacketLib::generateAckPacket("CA2RXU-10", "APLRG1", "RFONLY,WIDE1-1", "CA2RXU-7", "CA2RXU-10:hola{12");
-    TEST_ASSERT_TRUE_MESSAGE(got == "CA2RXU-10>APLRG1,RFONLY,WIDE1-1::CA2RXU-7 :ack12", "complete ack packet over RF with RFONLY");
+    String got = APRSPacketLib::generateAckPacket("CE2RXU-10", "APLRG1", "RFONLY,WIDE1-1", "CE2RXU-7", "CE2RXU-10:hola{12");
+    TEST_ASSERT_TRUE_MESSAGE(got == "CE2RXU-10>APLRG1,RFONLY,WIDE1-1::CE2RXU-7 :ack12", "complete ack packet over RF with RFONLY");
 }
 
 static void test_ack_packet_for_aprsis(void) {
-    String got = APRSPacketLib::generateAPRSISPacket(APRSPacketLib::generateAckPacket("CA2RXU-10", "APLRG1", "", "CA2RXU-7", "hola{12"));
-    TEST_ASSERT_TRUE_MESSAGE(got == "CA2RXU-10>APLRG1,TCPIP*::CA2RXU-7 :ack12", "ack packet converted for APRS-IS");
+    String got = APRSPacketLib::generateAPRSISPacket(APRSPacketLib::generateAckPacket("CE2RXU-10", "APLRG1", "", "CE2RXU-7", "hola{12"));
+    TEST_ASSERT_TRUE_MESSAGE(got == "CE2RXU-10>APLRG1,TCPIP*::CE2RXU-7 :ack12", "ack packet converted for APRS-IS");
 }
 
 static void test_ack_packet_without_id_gives_empty(void) {
-    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::generateAckPacket("CA2RXU-10", "APLRG1", "WIDE1-1", "CA2RXU-7", "hola") == "", "no ack packet when no ack was requested");
+    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::generateAckPacket("CE2RXU-10", "APLRG1", "WIDE1-1", "CE2RXU-7", "hola") == "", "no ack packet when no ack was requested");
 }
 
 static void run_all(void) {

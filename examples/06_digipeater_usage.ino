@@ -19,7 +19,7 @@
         "WIDE2-1"  = second hop
         "WIDE2-2"  = two hops remaining
 
-    Author  : Ricardo Guzman - CA2RXU
+    Author  : Ricardo Guzman - CE2RXU
     License : GPL-3.0
 */
 

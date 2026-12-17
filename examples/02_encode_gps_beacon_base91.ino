@@ -12,7 +12,7 @@
         - Standing update (no movement)
         - Ambiguity levels (privacy / position fuzzing)
 
-    Author  : Ricardo Guzman - CA2RXU
+    Author  : Ricardo Guzman - CE2RXU
     License : GPL-3.0
 */
 

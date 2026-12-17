@@ -13,7 +13,7 @@ void tearDown(void) {}
 
 static String beaconWithOverlay(const String& overlay) {
     String gps = APRSPacketLib::encodeGPSIntoBase91(-33.0416, -71.5683, 0, 0, "#", false, 0, true);
-    return APRSPacketLib::generateBase91GPSBeaconPacket("CA2RXU-10", "APLRG1", "WIDE1-1", overlay, gps);
+    return APRSPacketLib::generateBase91GPSBeaconPacket("CE2RXU-10", "APLRG1", "WIDE1-1", overlay, gps);
 }
 
 static void test_overlay_digits_are_sent_as_a_to_j(void) {

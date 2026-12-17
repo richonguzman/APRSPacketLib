@@ -13,7 +13,7 @@
         4 = Mic-E
         5 = Object
 
-    Author  : Ricardo Guzman - CA2RXU
+    Author  : Ricardo Guzman - CE2RXU
     License : GPL-3.0
 */
 

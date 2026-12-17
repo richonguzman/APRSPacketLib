@@ -16,11 +16,11 @@ void setUp(void) {}
 void tearDown(void) {}
 
 static void test_short_addressee_is_padded(void) {
-    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::formatAddressee("CA2RXU") == "CA2RXU   ", "short addressee must be padded with spaces to 9 chars");
+    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::formatAddressee("CE2RXU") == "CE2RXU   ", "short addressee must be padded with spaces to 9 chars");
 }
 
 static void test_nine_char_addressee_is_unchanged(void) {
-    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::formatAddressee("CA2RXU-10") == "CA2RXU-10", "9-char addressee must stay as is");
+    TEST_ASSERT_TRUE_MESSAGE(APRSPacketLib::formatAddressee("CE2RXU-10") == "CE2RXU-10", "9-char addressee must stay as is");
 }
 
 static void test_long_addressee_is_cut_to_nine(void) {
@@ -32,25 +32,25 @@ static void test_empty_addressee_is_all_spaces(void) {
 }
 
 static void test_message_packet_unchanged_for_normal_callsign(void) {
-    String got = APRSPacketLib::generateMessagePacket("CA2RXU-7", "APLRT1", "WIDE1-1", "CA2RXU", "hola{12");
-    TEST_ASSERT_TRUE_MESSAGE(got == "CA2RXU-7>APLRT1,WIDE1-1::CA2RXU   :hola{12", "message packet for a normal callsign must keep the same format as before");
+    String got = APRSPacketLib::generateMessagePacket("CE2RXU-7", "APLRT1", "WIDE1-1", "CE2RXU", "hola{12");
+    TEST_ASSERT_TRUE_MESSAGE(got == "CE2RXU-7>APLRT1,WIDE1-1::CE2RXU   :hola{12", "message packet for a normal callsign must keep the same format as before");
 }
 
 static void test_message_text_is_trimmed(void) {
-    String got = APRSPacketLib::generateMessagePacket("CA2RXU-7", "APLRT1", "WIDE1-1", "CA2RXU-10", "  ack12  ");
-    TEST_ASSERT_TRUE_MESSAGE(got == "CA2RXU-7>APLRT1,WIDE1-1::CA2RXU-10:ack12", "message text must be trimmed");
+    String got = APRSPacketLib::generateMessagePacket("CE2RXU-7", "APLRT1", "WIDE1-1", "CE2RXU-10", "  ack12  ");
+    TEST_ASSERT_TRUE_MESSAGE(got == "CE2RXU-7>APLRT1,WIDE1-1::CE2RXU-10:ack12", "message text must be trimmed");
 }
 
 static void test_long_addressee_keeps_separator_position(void) {
-    String got = APRSPacketLib::generateMessagePacket("CA2RXU-7", "APLRT1", "WIDE1-1", "ABCDEFG-15", "test");
+    String got = APRSPacketLib::generateMessagePacket("CE2RXU-7", "APLRT1", "WIDE1-1", "ABCDEFG-15", "test");
     int doubleColonIndex = got.indexOf("::");
     TEST_ASSERT_EQUAL_INT_MESSAGE(':', got[doubleColonIndex + 2 + 9], "the ':' after the addressee must stay at its fixed position (9 chars after '::')");
     TEST_ASSERT_TRUE_MESSAGE(got.endsWith("::ABCDEFG-1:test"), "long addressee must be cut to 9 inside the packet");
 }
 
 static void test_bulletin_addressee(void) {
-    String got = APRSPacketLib::generateMessagePacket("CA2RXU-10", "APLRG1", "WIDE1-1", "BLN1", "Net tonight 21:00");
-    TEST_ASSERT_TRUE_MESSAGE(got == "CA2RXU-10>APLRG1,WIDE1-1::BLN1     :Net tonight 21:00", "bulletin addressee must be padded like any other");
+    String got = APRSPacketLib::generateMessagePacket("CE2RXU-10", "APLRG1", "WIDE1-1", "BLN1", "Net tonight 21:00");
+    TEST_ASSERT_TRUE_MESSAGE(got == "CE2RXU-10>APLRG1,WIDE1-1::BLN1     :Net tonight 21:00", "bulletin addressee must be padded like any other");
 }
 
 static void run_all(void) {
